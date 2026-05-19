@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bitget Live Indicator Lab</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="https://unpkg.com/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+    <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div>
+            <h1>Bitget Live Indicator Lab</h1>
+            <p>Realtime chart + custom indicator</p>
+          </div>
+        </div>
+
+        <form class="controls" id="marketForm">
+          <label>
+            Market
+            <select id="market">
+              <option value="USDT-FUTURES">USDT Futures</option>
+              <option value="SPOT">Spot</option>
+            </select>
+          </label>
+          <label>
+            Symbol
+            <input id="symbol" value="BTCUSDT" autocomplete="off" spellcheck="false">
+          </label>
+          <label>
+            TF
+            <select id="timeframe">
+              <option>1m</option>
+              <option>3m</option>
+              <option>5m</option>
+              <option>15m</option>
+              <option>30m</option>
+              <option>1H</option>
+              <option>4H</option>
+              <option>1D</option>
+            </select>
+          </label>
+          <button type="submit" class="icon-button primary" title="Connect">
+            <i data-lucide="plug-zap"></i>
+            <span>Connect</span>
+          </button>
+        </form>
+      </header>
+
+      <main class="workspace">
+        <section class="chart-pane">
+          <div class="ticker-strip">
+            <div>
+              <span class="label">Last</span>
+              <strong id="lastPrice">-</strong>
+            </div>
+            <div>
+              <span class="label">Candle</span>
+              <strong id="candleTime">-</strong>
+            </div>
+            <div>
+              <span class="label">Volume</span>
+              <strong id="volume">-</strong>
+            </div>
+            <div class="status" id="status">
+              <span></span>
+              Idle
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div id="priceChart" class="chart"></div>
+            <div id="oscChart" class="chart small"></div>
+          </div>
+        </section>
+
+        <aside class="side-pane">
+          <section class="tool-panel">
+            <div class="panel-head">
+              <h2>Indicator</h2>
+              <div class="button-row">
+                <button id="exportConfig" class="icon-button" title="Export config">
+                  <i data-lucide="download"></i>
+                </button>
+                <button id="importConfig" class="icon-button" title="Import config">
+                  <i data-lucide="upload"></i>
+                </button>
+                <button id="saveScript" class="icon-button" title="Save script">
+                  <i data-lucide="save"></i>
+                </button>
+                <button id="resetScript" class="icon-button" title="Reset script">
+                  <i data-lucide="rotate-ccw"></i>
+                </button>
+              </div>
+            </div>
+            <input id="importFile" class="hidden-input" type="file" accept="application/json,.json">
+
+            <label>
+              Params JSON
+              <input id="params" spellcheck="false">
+            </label>
+
+            <textarea id="scriptEditor" spellcheck="false"></textarea>
+
+            <div class="editor-actions">
+              <button id="runScript" class="icon-button primary" title="Run indicator">
+                <i data-lucide="play"></i>
+                <span>Run</span>
+              </button>
+              <span id="scriptState">Ready</span>
+            </div>
+          </section>
+
+          <section class="tool-panel compact">
+            <h2>Signal</h2>
+            <div id="signalPanel" class="signal-panel wait">
+              <strong>WAIT</strong>
+              <span>Menunggu data</span>
+            </div>
+          </section>
+
+          <section class="tool-panel compact">
+            <h2>Lines</h2>
+            <div id="legend" class="legend"></div>
+          </section>
+
+          <section class="tool-panel compact warning">
+            <p>Custom JS jalan lokal di browser. Jangan paste script tak tepercaya. Data ini bukan saran finansial.</p>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
